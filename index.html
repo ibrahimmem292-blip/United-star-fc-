@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#087443">
+<title>United Stars FC</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--green:#087443;--dark:#064b2d;--lime:#dff5e8;--white:#fff;--bg:#f3f8f5;--ink:#14251c;--muted:#64756b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial, sans-serif}
+header{background:linear-gradient(135deg,var(--dark),var(--green));color:white;padding:22px 18px 25px;border-radius:0 0 24px 24px}
+.top{display:flex;align-items:center;gap:12px}.crest{width:54px;height:54px;border:2px solid #fff;border-radius:15px;display:grid;place-items:center;font-size:27px;background:#ffffff18}
+h1{font-size:22px;margin:0}header p{margin:5px 0 0;color:#d8f2e3;font-size:13px}
+.wrap{max-width:720px;margin:auto;padding:16px}
+.hero{background:white;border-radius:18px;padding:17px;margin-top:-4px;box-shadow:0 5px 18px #1231}
+.hero strong{font-size:17px}.hero p{color:var(--muted);font-size:13px;margin:7px 0 0}
+nav{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:17px 0}
+nav button{border:0;background:white;border-radius:13px;padding:10px 3px;color:var(--dark);font-size:11px;font-weight:bold}
+nav button.active{background:var(--green);color:white}
+nav span{display:block;font-size:19px;margin-bottom:5px}
+.panel{display:none}.panel.active{display:block}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:18px 0 10px}
+h2{font-size:18px;margin:0}.muted{color:var(--muted);font-size:13px}
+.card{background:white;border-radius:16px;padding:15px;margin:10px 0;box-shadow:0 2px 10px #1230}
+.empty{text-align:center;padding:28px 15px;color:var(--muted)}
+.empty b{display:block;color:var(--dark);margin-bottom:7px}
+input,textarea,select{width:100%;padding:12px;border:1px solid #d5e3da;border-radius:10px;margin:6px 0 10px;font:inherit}
+textarea{min-height:75px}label{font-size:12px;font-weight:bold;color:var(--dark)}
+.btn{background:var(--green);color:white;border:0;border-radius:10px;padding:11px 15px;font-weight:bold}
+.btn.light{background:var(--lime);color:var(--dark)}.btn.small{padding:7px 10px;font-size:12px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:10px 6px;border-bottom:1px solid #e6eee9}th{color:var(--dark)}
+.admin{border:1px dashed #9bb9a6;background:#fafffc}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:22px}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="crest">⚽</div><div><h1>UNITED STARS FC</h1><p>Basanicha • Official Team App</p></div></div></header>
+<main class="wrap">
+<div class="hero"><strong>Welcome to United Stars FC</strong><p>Follow our players, fixtures, results and latest team news.</p></div>
+<nav>
+<button class="active" data-tab="home"><span>⌂</span>Home</button>
+<button data-tab="players"><span>👥</span>Players</button>
+<button data-tab="fixtures"><span>📅</span>Fixtures</button>
+<button data-tab="news"><span>📰</span>News</button>
+<button data-tab="table"><span>🏆</span>Table</button>
+</nav>
+<section id="home" class="panel active">
+<div class="sectionhead"><h2>Club updates</h2><span class="muted">United Stars FC</span></div>
+<div class="card"><b>Our team</b><p class="muted">Official club information will appear here when the administrator adds it.</p></div>
+<div class="card"><b>Next match</b><p class="muted">No fixture has been added yet.</p></div>
+</section>
+<section id="players" class="panel">
+<div class="sectionhead"><h2>Our Players</h2></div>
+<div id="playersList" class="card empty"><b>Players coming soon</b>Team players will be listed here.</div>
+</section>
+<section id="fixtures" class="panel">
+<div class="sectionhead"><h2>Fixtures & Results</h2></div>
+<div id="fixturesList" class="card empty"><b>No fixtures yet</b>Upcoming matches and results will appear here.</div>
+</section>
+<section id="news" class="panel">
+<div class="sectionhead"><h2>Team News</h2></div>
+<div id="newsList" class="card empty"><b>No news posted yet</b>Club announcements will appear here.</div>
+</section>
+<section id="table" class="panel">
+<div class="sectionhead"><h2>League Table</h2></div>
+<div class="card"><p class="muted">The league table will be published when standings are available.</p></div>
+</section>
+<section class="card admin" id="admin">
+<div class="sectionhead"><h2>Administrator area</h2><span class="muted">Setup preview</span></div>
+<p class="muted">This starter app is a design preview. It does not yet have secure administrator sign-in or shared online updates.</p>
+<button class="btn" id="adminInfo">How to enable admin updates</button>
+<p id="adminHelp" class="muted" hidden>To let only you publish changes that supporters see, we must connect a secure online database and administrator sign-in. Do not enter or share your password here.</p>
+</section>
+<footer>© United Stars FC • Basanicha</footer>
+</main>
+<script>
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
+ document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
+ b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active');
+}));
+document.getElementById('adminInfo').addEventListener('click',()=>{
+ const p=document.getElementById('adminHelp');p.hidden=!p.hidden;
+});
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
